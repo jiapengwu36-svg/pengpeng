@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情緒管理與壓力應對心理測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        .question-block {
+            background-color: #ecf0f1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        .likert-scale {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 10px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+        .likert-scale label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 5px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .likert-scale label:hover {
+            background-color: #dbe4eb;
+            border-color: #9fb3c8;
+        }
+        .likert-scale input[type="radio"] {
+            margin-bottom: 5px;
+            accent-color: #3498db; /* Custom color for radio button */
+        }
+        .likert-scale input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #3498db;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .button-group button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .button-group button:hover {
+            background-color: #2980b9;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #e8f6f3;
+            border: 1px solid #cce7e1;
+            border-radius: 8px;
+            text-align: center;
+            display: none; /* Hidden by default */
+        }
+        #results p {
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+        .scoring-info {
+            background-color: #f9f9f9;
+            border: 1px dashed #c0c0c0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .scoring-info h3 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .scoring-info ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .scoring-info ul li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .scoring-info ul li:before {
+            content: '•';
+            color: #3498db;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        @media (max-width: 600px) {
+            .likert-scale {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .likert-scale label {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>情緒管理與壓力應對心理測驗</h1>
+        <p><strong>目標：</strong></p>
+        <p>本測驗旨在了解你在面對壓力和挑戰時的情緒反應、行為模式和應對策略，並幫助你更好地認識自己在壓力情境下的反應方式。</p>
+        <p><strong>題目設計：</strong></p>
+        <p>本測驗將使用 Likert 量表（1 = 完全不同意，5 = 完全同意）來評估你對每個陳述的認同程度。根據你的回答，我們將能夠分析你在面對壓力時的情緒反應和應對策略。</p>
+
+        <h2 class="section-title">測驗題目</h2>
+        <form id="stressTestForm">
+            <div class="question-block">
+                <p class="question-text">1. 當我感到焦慮時，我能夠迅速意識到自己的情緒並尋找解決辦法。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q1" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q1" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q1" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q1" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q1" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">2. 在面對壓力時，我有時會覺得自己的情緒失控。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q2" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q2" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q2" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q2" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q2" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">3. 我能夠在壓力情境下保持冷靜，不讓情緒影響我的決策。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q3" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q3" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q3" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q3" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q3" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">4. 當我感到壓力過大時，我會尋找積極的方式來放鬆自己，如冥想、運動或聽音樂。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q4" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q4" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q4" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q4" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q4" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">5. 面對困難時，我容易感到沮喪，並且有時會放棄努力。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q5" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q5" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q5" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q5" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q5" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">6. 我能夠有效地分辨壓力源並設法控制它們。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q6" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q6" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q6" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q6" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q6" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">7. 當我面臨重大挑戰時，我會感到焦慮不安，但我知道這是正常的反應。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q7" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q7" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q7" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q7" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q7" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">8. 我常常會因為壓力而感到身體不適，如頭痛、失眠或胃痛。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q8" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q8" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q8" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q8" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q8" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">9. 面對壓力，我更傾向於與他人分享我的感受，而不是獨自承受。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q9" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q9" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q9" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q9" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q9" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">10. 我會在壓力情況下，選擇將問題分解並逐步解決，而不是一次性處理所有問題。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q10" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q10" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q10" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q10" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q10" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">11. 當壓力來臨時，我會尋求專業幫助或建議來應對挑戰。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q11" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q11" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q11" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q11" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q11" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">12. 在高壓狀況下，我經常感到自己的情緒無法自控，並且可能做出衝動的決定。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q12" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q12" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q12" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q12" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q12" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">13. 當我感到壓力時，我通常會先嘗試冷靜下來，再開始解決問題。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q13" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q13" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q13" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q13" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q13" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">14. 我傾向於將壓力和情緒問題自己處理，而不讓他人知道。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q14" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q14" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q14" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q14" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q14" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">15. 面對壓力時，我會盡量保持積極的態度，並專注於可控制的方面。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q15" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q15" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q15" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q15" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q15" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">16. 當壓力過大時，我容易感到筋疲力盡，並需要休息來恢復精力。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q16" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q16" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q16" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q16" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q16" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">17. 我經常能夠在困難情況下，保持清晰的思緒並做出明確的決策。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q17" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q17" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q17" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q17" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q17" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">18. 當情緒開始失控時，我會立刻採取一些自我調節的方法，如深呼吸、冥想等。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q18" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q18" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q18" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q18" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q18" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">19. 面對壓力時，我能夠適時地停下來休息，而不是繼續強迫自己工作。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q19" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q19" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q19" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q19" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q19" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">20. 在壓力大的時候，我會感到自己更有動力去達成目標。</p>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q20" value="1" required><span>1（完全不同意）</span></label>
+                    <label><input type="radio" name="q20" value="2"><span>2（有點不同意）</span></label>
+                    <label><input type="radio" name="q20" value="3"><span>3（中立）</span></label>
+                    <label><input type="radio" name="q20" value="4"><span>4（有點同意）</span></label>
+                    <label><input type="radio" name="q20" value="5"><span>5（完全同意）</span></label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">提交測驗</button>
+            </div>
+        </form>
+
+        <div id="results">
+            <h2>你的測驗結果</h2>
+            <p id="totalScore">總分：</p>
+            <p id="scoreInterpretation"></p>
+        </div>
+
+        <div class="scoring-info">
+            <h3>評分方式：</h3>
+            <p>每題得分從 1 到 5，將總分相加。</p>
+            <ul>
+                <li><strong>20-40 分：</strong>你能夠有效管理自己的情緒，並在壓力下保持穩定，採取積極的應對策略。</li>
+                <li><strong>41-60 分：</strong>你有時會受到壓力影響，但通常能夠在一定程度上調節情緒並處理挑戰。</li>
+                <li><strong>61-80 分：</strong>你可能在壓力情境下容易感到情緒失控或焦慮，需要更多的應對技巧來調節情緒。</li>
+                <li><strong>81-100 分：</strong>你可能會在壓力過大時感到極度困難，情緒失控或不易應對，建議學習更多的壓力管理和情緒調節技巧。</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('stressTestForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單提交的默認行為
+
+            let totalScore = 0;
+            let allAnswered = true;
+            for (let i = 1; i <= 20; i++) {
+                const qName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${qName}"]:checked`);
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.value);
+                } else {
+                    allAnswered = false;
+                    break;
+                }
+            }
+
+            const resultsDiv = document.getElementById('results');
+            const totalScoreElem = document.getElementById('totalScore');
+            const interpretationElem = document.getElementById('scoreInterpretation');
+
+            if (!allAnswered) {
+                alert('請回答所有問題才能提交測驗。');
+                resultsDiv.style.display = 'none';
+                return;
+            }
+
+            totalScoreElem.textContent = `總分：${totalScore} 分`;
+
+            let interpretation = '';
+            if (totalScore >= 20 && totalScore <= 40) {
+                interpretation = '你能夠有效管理自己的情緒，並在壓力下保持穩定，採取積極的應對策略。';
+            } else if (totalScore >= 41 && totalScore <= 60) {
+                interpretation = '你有時會受到壓力影響，但通常能夠在一定程度上調節情緒並處理挑戰。';
+            } else if (totalScore >= 61 && totalScore <= 80) {
+                interpretation = '你可能在壓力情境下容易感到情緒失控或焦慮，需要更多的應對技巧來調節情緒。';
+            } else if (totalScore >= 81 && totalScore <= 100) {
+                interpretation = '你可能會在壓力過大時感到極度困難，情緒失控或不易應對，建議學習更多的壓力管理和情緒調節技巧。';
+            }
+            interpretationElem.textContent = interpretation;
+            resultsDiv.style.display = 'block';
+
+            // Smooth scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    </script>
+</body>
+</html>
